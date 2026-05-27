@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skyrim Translation Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>SKYRIM TRANSLATION TOOL</h1>
+        </header>
+
+        <div class="main-layout">
+            <aside class="sidebar">
+                <div class="panel">
+                    <h2>FILE MANAGEMENT</h2>
+                    <input type="text" id="xml-path" value="C:\Users\Sho\Downloads\Ytra\Vigilant_english_japanese.xml" placeholder="XML File Path">
+                    <button id="btn-load">LOAD XML</button>
+                    <button id="btn-save" class="btn-primary">SAVE XML</button>
+                </div>
+
+                <div class="panel">
+                    <h2>TRANSLATION PROFILES</h2>
+                    <div class="profile-list" id="profile-list">
+                        <!-- Profiles will be injected here -->
+                    </div>
+                    <button id="btn-add-profile">ADD PROFILE</button>
+                </div>
+
+                <div class="panel" id="profile-editor" style="display: none;">
+                    <h2>EDIT PROFILE</h2>
+                    <div class="form-group">
+                        <label>KEYWORD (EDID MATCH)</label>
+                        <input type="text" id="prof-keyword" placeholder="e.g. Tyranus">
+                    </div>
+                    <div class="form-group">
+                        <label>TRANSLATION PROMPT</label>
+                        <textarea id="prof-prompt" rows="4" placeholder="Enter translation style/rules"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>DIRECTION</label>
+                        <select id="prof-direction">
+                            <option value="en_to_jp">ENGLISH TO JAPANESE</option>
+                            <option value="jp_to_en">JAPANESE TO ENGLISH</option>
+                        </select>
+                    </div>
+                    <button id="btn-save-profile">SAVE PROFILE</button>
+                </div>
+            </aside>
+
+            <main class="content">
+                <div class="toolbar">
+                    <div class="filter-group">
+                        <input type="text" id="search-filter" placeholder="SEARCH EDID OR TEXT...">
+                        <select id="type-filter">
+                            <option value="">ALL RECORDS</option>
+                            <option value="INFO">DIALOGUE (INFO)</option>
+                            <option value="MESG">MESSAGES (MESG)</option>
+                        </select>
+                    </div>
+                    <button id="btn-translate-all" class="btn-primary">TRANSLATE VISIBLE</button>
+                </div>
+
+                <div class="table-container">
+                    <table id="translation-table">
+                        <thead>
+                            <tr>
+                                <th class="col-id">ID</th>
+                                <th class="col-edid">EDID / REC</th>
+                                <th class="col-source">SOURCE TEXT</th>
+                                <th class="col-dest">DESTINATION TEXT</th>
+                                <th class="col-action">ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Rows will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Status Overlay -->
+    <div id="status-overlay" class="overlay">
+        <div class="overlay-content">
+            <h2 id="status-text">PROCESSING...</h2>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

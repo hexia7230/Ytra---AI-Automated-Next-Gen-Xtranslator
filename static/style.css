@@ -1,0 +1,248 @@
+:root {
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --border-color: #000000;
+    --source-color: #ff0000; /* Red for pre-translation */
+    --dest-color: #0000ff;   /* Blue for translated text */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border-radius: 0 !important; /* STRICT NO ROUNDED CORNERS */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    height: 100vh;
+    overflow: hidden;
+    text-transform: uppercase;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 10px;
+    gap: 10px;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.header h1 {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.header-controls {
+    display: flex;
+    gap: 10px;
+}
+
+/* MAIN LAYOUT */
+.main-layout {
+    display: flex;
+    flex: 1;
+    gap: 10px;
+    overflow: hidden;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+}
+
+.panel {
+    border: 1px solid var(--border-color);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.panel h2 {
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 5px;
+}
+
+/* FORMS AND INPUTS */
+input, select, textarea {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid var(--border-color);
+    padding: 5px;
+    font-size: 0.85rem;
+    width: 100%;
+    outline: none;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.form-group label {
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+/* BUTTONS */
+button {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid var(--border-color);
+    padding: 5px 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #e0e0e0;
+}
+
+button.btn-primary {
+    border: 2px solid var(--border-color);
+}
+
+/* CONTENT AREA */
+.content {
+    flex: 1;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.filter-group {
+    display: flex;
+    gap: 5px;
+    width: 60%;
+}
+
+.filter-group input {
+    flex: 2;
+}
+
+.filter-group select {
+    flex: 1;
+}
+
+/* TABLE */
+.table-container {
+    flex: 1;
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+th, td {
+    padding: 5px;
+    border-bottom: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    font-size: 0.85rem;
+    word-wrap: break-word;
+}
+
+th {
+    background-color: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 2px solid var(--border-color);
+    font-weight: bold;
+}
+
+/* COLORS FOR TEXT AS REQUESTED */
+.col-source { 
+    color: var(--source-color); 
+    width: 35%; 
+}
+.col-dest, .textarea-dest { 
+    color: var(--dest-color); 
+}
+.col-dest {
+    width: 35%;
+}
+
+.col-id { width: 60px; }
+.col-edid { width: 15%; }
+.col-action { width: 100px; text-align: center; }
+
+.textarea-dest {
+    width: 100%;
+    min-height: 60px;
+    resize: vertical;
+}
+
+/* PROFILE LIST */
+.profile-item {
+    border: 1px solid var(--border-color);
+    padding: 5px;
+    margin-bottom: 2px;
+    cursor: pointer;
+}
+
+.profile-item:hover {
+    background-color: #f0f0f0;
+}
+
+.profile-item.active {
+    font-weight: bold;
+    border-left: 5px solid var(--border-color);
+}
+
+/* OVERLAY */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.overlay-content {
+    background: #ffffff;
+    border: 2px solid var(--border-color);
+    padding: 20px;
+    text-align: center;
+}
+
+.overlay h2 {
+    font-weight: bold;
+}
